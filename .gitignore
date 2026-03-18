@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data files
+battery_data.csv
+
+# Model files
+battery_soh_model.joblib
+scaler.joblib
+
+# Images
+*.png
+
+# Environment
+.env
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电池健康状态（SOH）预测</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            margin-top: 50px;
+            max-width: 900px;
+        }
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #0069d9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h1 class="text-center">电池健康状态（SOH）预测系统</h1>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2 class="mb-4">单条预测</h2>
+                        <form action="/predict" method="POST">
+                            <div class="form-group">
+                                <label for="cycle">循环次数</label>
+                                <input type="number" class="form-control" id="cycle" name="cycle" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="voltage">电压 (V)</label>
+                                <input type="number" step="0.01" class="form-control" id="voltage" name="voltage" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="current">电流 (A)</label>
+                                <input type="number" step="0.01" class="form-control" id="current" name="current" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="temperature">温度 (℃)</label>
+                                <input type="number" step="0.1" class="form-control" id="temperature" name="temperature" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="capacity">容量 (Ah)</label>
+                                <input type="number" step="0.01" class="form-control" id="capacity" name="capacity" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="capacity_decay_rate">容量衰减率</label>
+                                <input type="number" step="0.001" class="form-control" id="capacity_decay_rate" name="capacity_decay_rate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="voltage_trend">电压变化趋势</label>
+                                <input type="number" step="0.001" class="form-control" id="voltage_trend" name="voltage_trend" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block mt-4">预测SOH</button>
+                        </form>
+                    </div>
+                    <div class="col-md-6">
+                        <h2 class="mb-4">批量预测</h2>
+                        <form action="/batch_predict" method="POST" enctype="multipart/form-data">
+                            <div class="form-group">
+                                <label for="file">上传CSV文件</label>
+                                <input type="file" class="form-control" id="file" name="file" accept=".csv" required>
+                                <small class="form-text text-muted">CSV文件需包含以下列：Cycle, Voltage, Current, Temperature, Capacity, Capacity_Decay_Rate, Voltage_Trend</small>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block mt-4">批量预测</button>
+                        </form>
+                        <div class="mt-4">
+                            <h3>模型信息</h3>
+                            <p>使用随机森林回归模型预测电池健康状态</p>
+                            <p>特征包括：循环次数、电压、电流、温度、容量、容量衰减率、电压变化趋势</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer text-center">
+                <p>&copy; 2026 电池健康状态预测系统</p>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
